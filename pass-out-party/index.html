@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pass Out Party Invitation Maker</title>
+<title>Welcome Home Ceremony Invitation Maker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-vis
 .hint{margin:8px 0 0;color:#4a5a50;font-size:16px}
 </style>
 <div class="wrap">
-  <h1>PASS OUT PARTY INVITATION</h1>
+  <h1>WELCOME HOME CEREMONY INVITATION</h1>
   <p class="sub">Type a guest's name, check the preview, then download it to send.</p>
   <div class="grid">
     <div class="prev"><canvas id="cv" width="1472" height="1472" role="img" aria-label="Invitation preview"></canvas></div>
@@ -75,7 +75,6 @@ var SPEC=[
  {t:"(KAPKITOCHO)",cx:440,top:110,lh:16,f:"500 14px "+CIN,c:GOLD,ls:4},
  {t:"together with friends warmly invites",cx:440,top:138,lh:24,f:"italic 500 20px "+CORM,c:G},
  {t:"to celebrate together their Son's",cx:440,top:206,lh:24,f:"italic 500 20px "+CORM,c:G},
- {t:"Pass Out",cx:440,top:242,lh:112,f:"112px "+GV,c:G,dy:-6},
  {t:"WEDNESDAY",cx:299,top:434,lh:18,f:"600 13.5px "+CIN,c:G,ls:1.5},
  {t:"16th December",cx:299,top:453,lh:22,f:"700 19px "+CORM,c:G},
  {t:"2026",cx:299,top:474,lh:22,f:"700 19px "+CORM,c:G},
@@ -103,6 +102,10 @@ function text(c,s){
   var y=s.top+s.lh/2+(s.dy||0);
   if(s.ls){spaced(c,s.t,s.cx,y,s.ls);} else {c.textAlign='center';c.fillText(s.t,s.cx,y);}
 }
+function hero(c,w){
+  var size=112; do{ c.font=size+'px '+GV; size-=2; }while(c.measureText(w).width>410 && size>40);
+  text(c,{t:w,cx:440,top:242,lh:112,f:(size+2)+'px '+GV,c:G,dy:-4});
+}
 function title(c,w){
   var size=30, ls=15, tw;
   do{ c.font='600 '+size+'px '+CIN; tw=0; for(var i=0;i<w.length;i++) tw+=c.measureText(w[i]).width; tw+=ls*(w.length-1); if(tw>400){ if(ls>4) ls-=1; else size-=1; } }while(tw>400 && size>14);
@@ -115,6 +118,7 @@ function draw(c,name,word){
   c.fillStyle='#f4ecda'; c.fillRect(0,0,736,736);
   if(imgOk) c.drawImage(img,0,0,736,736);
   for(var i=0;i<SPEC.length;i++) text(c,SPEC[i]);
+  hero(c,'Welcome Home');
   title(c,word||'CEREMONY');
   // name line
   c.save(); c.strokeStyle='#7d5e14'; c.lineWidth=2; c.lineCap='round'; c.setLineDash([0.1,5]);
@@ -133,15 +137,15 @@ function errMsg(e){ return e&&e.code==='declined'?'Download cancelled.':'Could n
 
 async function savePNG(){
   var name=nm.value.trim();
-  try{ var b=await toBlob(cv); await downloads.save({filename:'Pass-Out-Party-'+(name?clean(name):'Blank')+'.png',data:b}); say('Saved.'); }
+  try{ var b=await toBlob(cv); await downloads.save({filename:'Welcome-Home-Ceremony-'+(name?clean(name):'Blank')+'.png',data:b}); say('Saved.'); }
   catch(e){ say(errMsg(e)); }
 }
 async function saveHTML(){
   var name=nm.value.trim();
   try{
     var url=cv.toDataURL('image/png');
-    var h='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pass Out Party Invitation</title><style>body{margin:0;background:#efe8d6;display:flex;justify-content:center}img{display:block;width:100%;max-width:736px;height:auto}</style></head><body><img alt="Pass Out Party invitation" src="'+url+'"></body></html>';
-    await downloads.save({filename:'Pass-Out-Party-'+(name?clean(name):'Blank')+'.html',data:h});
+    var h='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Welcome Home Ceremony Invitation</title><style>body{margin:0;background:#efe8d6;display:flex;justify-content:center}img{display:block;width:100%;max-width:736px;height:auto}</style></head><body><img alt="Welcome Home Ceremony invitation" src="'+url+'"></body></html>';
+    await downloads.save({filename:'Welcome-Home-Ceremony-'+(name?clean(name):'Blank')+'.html',data:h});
     say('Saved.');
   }catch(e){ say(errMsg(e)); }
 }
@@ -157,10 +161,10 @@ async function saveZip(){
       draw(oc,names[i],wd.value);
       var b=await toBlob(off), base=clean(names[i]), k=base;
       if(used[k]){ used[base]++; k=base+'-'+used[base]; } else { used[k]=1; }
-      z.file('Pass-Out-Party-'+k+'.png',b);
+      z.file('Welcome-Home-Ceremony-'+k+'.png',b);
     }
     var zb=await z.generateAsync({type:'blob'});
-    await downloads.save({filename:'Pass-Out-Party-Invitations.zip',data:zb});
+    await downloads.save({filename:'Welcome-Home-Ceremony-Invitations.zip',data:zb});
     say('Saved '+names.length+' invitations.');
   }catch(e){ say(errMsg(e)); }
 }
@@ -174,7 +178,7 @@ img.onload=function(){ imgOk=true; render(); };
 img.src=IMG;
 render();
 Promise.all([
-  document.fonts.load("112px 'Great Vibes'","Pass"),
+  document.fonts.load("112px 'Great Vibes'","Welcome Home"),
   document.fonts.load("500 12px 'Cinzel'","A"),
   document.fonts.load("600 12px 'Cinzel'","A"),
   document.fonts.load("italic 500 20px 'Cormorant Garamond'","a"),
