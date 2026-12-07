@@ -26,12 +26,13 @@ h1{margin:0 0 4px;font-family:'Cinzel',serif;font-weight:600;font-size:22px;lett
 .card h2{margin:0 0 10px;font-family:'Cinzel',serif;font-weight:600;font-size:14px;letter-spacing:2px}
 label{display:block;font-weight:700;margin-bottom:6px}
 input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:4px}
+select{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:4px}
 textarea{min-height:120px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:4px;border:1.5px solid var(--green);background:var(--green);color:#f7f1e2;cursor:pointer}
 button.alt{background:transparent;color:var(--green)}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
 .msg{min-height:24px;margin:0;color:#4a5a50}
 [hidden]{display:none!important}
 .hint{margin:8px 0 0;color:#4a5a50;font-size:16px}
@@ -42,6 +43,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="grid">
     <div class="prev"><canvas id="cv" width="1472" height="1472" role="img" aria-label="Invitation preview"></canvas></div>
     <div class="ctl">
+      <div class="card">
+        <h2>TITLE WORD</h2>
+        <label for="wd">Word under &ldquo;Pass Out&rdquo;</label>
+        <select id="wd"><option>PARTY</option><option>CELEBRATION</option><option>CEREMONY</option></select>
+      </div>
       <div class="card">
         <h2>ONE GUEST</h2>
         <label for="nm">Guest name</label>
@@ -69,19 +75,20 @@ var IMG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuAAAALgCAIAAABavFVeAAAgA
 var G="#123d2b", GOLD="#9a7420", CR="#f3ecd6";
 var CORM="'Cormorant Garamond', Georgia, serif", CIN="'Cinzel', serif", GV="'Great Vibes', cursive";
 var SPEC=[
- {t:"THE FAMILY OF MR & MRS ABEL BUNGEI",cx:440,top:90,lh:17,f:"500 12.5px "+CIN,c:G,ls:3},
- {t:"(KAPKITOCHO)",cx:440,top:107,lh:17,f:"500 12.5px "+CIN,c:GOLD,ls:4},
+ {t:"THE FAMILY OF",cx:440,top:72,lh:16,f:"500 13px "+CIN,c:G,ls:4},
+ {t:"MR & MRS ABEL BUNGEI",cx:440,top:88,lh:24,f:"600 19px "+CIN,c:G,ls:1.5},
+ {t:"(KAPKITOCHO)",cx:440,top:110,lh:16,f:"500 14px "+CIN,c:GOLD,ls:4},
  {t:"together with friends warmly invites",cx:440,top:138,lh:24,f:"italic 500 20px "+CORM,c:G},
  {t:"to celebrate together their Son's",cx:440,top:206,lh:24,f:"italic 500 20px "+CORM,c:G},
  {t:"Pass Out",cx:440,top:242,lh:112,f:"112px "+GV,c:G,dy:-6},
- {t:"PARTY",cx:440,top:350,lh:36,f:"600 30px "+CIN,c:G,ls:15},
- {t:"WEDNESDAY",cx:299,top:434,lh:16,f:"600 11.5px "+CIN,c:G,ls:2},
- {t:"16th December 2026",cx:299,top:450,lh:18,f:"700 14px "+CORM,c:G},
- {t:"TIME",cx:431,top:434,lh:16,f:"600 11.5px "+CIN,c:G,ls:2},
- {t:"11:00 AM",cx:431,top:450,lh:18,f:"700 15px "+CORM,c:G},
- {t:"VENUE",cx:593,top:434,lh:16,f:"600 11.5px "+CIN,c:G,ls:2},
- {t:"Home Grounds",cx:593,top:450,lh:18,f:"700 15px "+CORM,c:G},
- {t:"Karibu Saana",cx:440,top:504,lh:54,f:"50px "+GV,c:"#a47a1c",dy:-4},
+ {t:"WEDNESDAY",cx:299,top:434,lh:18,f:"600 13.5px "+CIN,c:G,ls:1.5},
+ {t:"16th December",cx:299,top:453,lh:22,f:"700 19px "+CORM,c:G},
+ {t:"2026",cx:299,top:474,lh:22,f:"700 19px "+CORM,c:G},
+ {t:"TIME",cx:431,top:434,lh:18,f:"600 13.5px "+CIN,c:G,ls:1.5},
+ {t:"11:00 AM",cx:431,top:453,lh:22,f:"700 20px "+CORM,c:G},
+ {t:"VENUE",cx:593,top:434,lh:18,f:"600 13.5px "+CIN,c:G,ls:1.5},
+ {t:"Home Grounds",cx:593,top:453,lh:22,f:"700 19px "+CORM,c:G},
+ {t:"Karibu Saana",cx:440,top:510,lh:54,f:"50px "+GV,c:"#a47a1c",dy:-4},
  {t:"0720864928",cx:421,top:631,lh:18,f:"700 15px "+CORM,c:CR,ls:1.5}
 ];
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
@@ -101,13 +108,19 @@ function text(c,s){
   var y=s.top+s.lh/2+(s.dy||0);
   if(s.ls){spaced(c,s.t,s.cx,y,s.ls);} else {c.textAlign='center';c.fillText(s.t,s.cx,y);}
 }
-function draw(c,name){
+function title(c,w){
+  var size=30, ls=15, tw;
+  do{ c.font='600 '+size+'px '+CIN; tw=0; for(var i=0;i<w.length;i++) tw+=c.measureText(w[i]).width; tw+=ls*(w.length-1); if(tw>400){ if(ls>4) ls-=1; else size-=1; } }while(tw>400 && size>14);
+  text(c,{t:w,cx:440,top:350,lh:36,f:'600 '+size+'px '+CIN,c:G,ls:ls});
+}
+function draw(c,name,word){
   c.setTransform(2,0,0,2,0,0);
   c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
   c.clearRect(0,0,736,736);
   c.fillStyle='#f4ecda'; c.fillRect(0,0,736,736);
   if(imgOk) c.drawImage(img,0,0,736,736);
   for(var i=0;i<SPEC.length;i++) text(c,SPEC[i]);
+  title(c,word||'PARTY');
   // name line
   c.save(); c.strokeStyle='#7d5e14'; c.lineWidth=2; c.lineCap='round'; c.setLineDash([0.1,5]);
   c.beginPath(); c.moveTo(290,203); c.lineTo(590,203); c.stroke(); c.restore();
@@ -117,7 +130,8 @@ function draw(c,name){
     c.fillText(name,440,188);
   }
 }
-function render(){ draw(ctx,nm.value.trim()); }
+var wd=document.getElementById('wd');
+function render(){ draw(ctx,nm.value.trim(),wd.value); }
 function clean(s){ return s.replace(/[^\p{L}\p{N} ._-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'Guest'; }
 function toBlob(c){ return new Promise(function(res){ c.toBlob(res,'image/png'); }); }
 function errMsg(e){ return e&&e.code==='declined'?'Download cancelled.':'Could not save the file here. Try opening the page in a browser.'; }
@@ -145,7 +159,7 @@ async function saveZip(){
     var z=new JSZip(), used={}, off=document.createElement('canvas'); off.width=1472; off.height=1472;
     var oc=off.getContext('2d');
     for(var i=0;i<names.length;i++){
-      draw(oc,names[i]);
+      draw(oc,names[i],wd.value);
       var b=await toBlob(off), base=clean(names[i]), k=base;
       if(used[k]){ used[base]++; k=base+'-'+used[base]; } else { used[k]=1; }
       z.file('Pass-Out-Party-'+k+'.png',b);
@@ -156,7 +170,7 @@ async function saveZip(){
   }catch(e){ say(errMsg(e)); }
 }
 
-nm.addEventListener('input',render);
+nm.addEventListener('input',render); wd.addEventListener('change',render);
 document.getElementById('png').addEventListener('click',savePNG);
 document.getElementById('html').addEventListener('click',saveHTML);
 document.getElementById('zip').addEventListener('click',saveZip);
