@@ -44,11 +44,6 @@ select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-vis
     <div class="prev"><canvas id="cv" width="1472" height="1472" role="img" aria-label="Invitation preview"></canvas></div>
     <div class="ctl">
       <div class="card">
-        <h2>TITLE WORD</h2>
-        <label for="wd">Word under &ldquo;Pass Out&rdquo;</label>
-        <select id="wd"><option>PARTY</option><option>CELEBRATION</option><option>CEREMONY</option></select>
-      </div>
-      <div class="card">
         <h2>ONE GUEST</h2>
         <label for="nm">Guest name</label>
         <input id="nm" type="text" autocomplete="off" placeholder="e.g. Mr &amp; Mrs Kiprono">
@@ -120,7 +115,7 @@ function draw(c,name,word){
   c.fillStyle='#f4ecda'; c.fillRect(0,0,736,736);
   if(imgOk) c.drawImage(img,0,0,736,736);
   for(var i=0;i<SPEC.length;i++) text(c,SPEC[i]);
-  title(c,word||'PARTY');
+  title(c,word||'CEREMONY');
   // name line
   c.save(); c.strokeStyle='#7d5e14'; c.lineWidth=2; c.lineCap='round'; c.setLineDash([0.1,5]);
   c.beginPath(); c.moveTo(290,203); c.lineTo(590,203); c.stroke(); c.restore();
@@ -130,7 +125,7 @@ function draw(c,name,word){
     c.fillText(name,440,188);
   }
 }
-var wd=document.getElementById('wd');
+var wd={value:'CEREMONY'};
 function render(){ draw(ctx,nm.value.trim(),wd.value); }
 function clean(s){ return s.replace(/[^\p{L}\p{N} ._-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'Guest'; }
 function toBlob(c){ return new Promise(function(res){ c.toBlob(res,'image/png'); }); }
@@ -170,7 +165,7 @@ async function saveZip(){
   }catch(e){ say(errMsg(e)); }
 }
 
-nm.addEventListener('input',render); wd.addEventListener('change',render);
+nm.addEventListener('input',render);
 document.getElementById('png').addEventListener('click',savePNG);
 document.getElementById('html').addEventListener('click',saveHTML);
 document.getElementById('zip').addEventListener('click',saveZip);
