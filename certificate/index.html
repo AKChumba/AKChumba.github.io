@@ -90,8 +90,9 @@ function draw(c,o){
   txt(c,"AWARDED TO",cx,347,"700 34px "+CORM,INK,4);
   c.strokeStyle="#1b1d24"; c.lineWidth=1.4; c.beginPath(); c.moveTo(282,503); c.lineTo(918,503); c.stroke();
   if(o.name){ var s=fitName(c,o.name,690,88,GV,''); c.font=s+"px "+GV; c.fillStyle=NAVY; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillText(o.name,cx,494); }
-  txt(c,"FOR YOUR MONUMENTAL TRANSITION INTO YOUNG ADULTHOOD",cx,548,"500 19px "+MON,INK,1);
-  txt(c,"TITUS 2:11-13",cx,585,"700 22px "+MON,NAVY,5);
+  txt(c,"FOR YOUR MONUMENTAL TRANSITION INTO YOUNG ADULTHOOD",cx,540,"500 19px "+MON,INK,1);
+  txt(c,"TITUS 2:11-13",cx,572,"700 22px "+MON,NAVY,5);
+  txt(c,"2026",cx,602,"600 17px "+MON,INK,6);
   function sig(x0,x1,name,label){
     var mid=(x0+x1)/2;
     if(name){ var s=fitName(c,name.toUpperCase(),x1-x0+20,21,MON,'700'); c.font="700 "+s+"px "+MON; c.fillStyle=NAVY; c.textAlign='center'; c.textBaseline='middle'; c.fillText(name.toUpperCase(),mid,692); }
